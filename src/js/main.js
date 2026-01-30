@@ -14,18 +14,13 @@ async function initPage() {
   const alerts = new Alert();
   alerts.init();
 
-  // 3. Init the product list
-  const dataSource = new ExternalServices();
+  // 3. Init the product list only on pages that have .product-list (e.g. product listing page)
   const element = document.querySelector('.product-list');
-  const productIdsWithDetailPages = ['880RR', '985RF', '985PR', '344YJ'];
-
-  const productList = new ProductList(
-    'Tents',
-    dataSource,
-    element,
-    productIdsWithDetailPages,
-  );
-  productList.init();
+  if (element) {
+    const dataSource = new ExternalServices();
+    const productList = new ProductList('tents', dataSource, element);
+    productList.init();
+  }
 }
 
 initPage();

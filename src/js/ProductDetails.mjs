@@ -9,11 +9,11 @@ export default class ProductDetails {
 
   async init() {
     this.product = await this.dataSource.findProductById(this.productId);
-    
+
     // Only render if we actually found a product
     if (this.product) {
       this.renderProductDetails();
-      
+
       const addButton = document.getElementById("add-to-cart");
       if (addButton) {
         addButton.addEventListener("click", this.addProductToCart.bind(this));
@@ -26,6 +26,19 @@ export default class ProductDetails {
     cartItems.push(this.product);
     setLocalStorage("so-cart", cartItems);
     updateCartCount();
+    this.animateCartIcon();
+  }
+
+  animateCartIcon() {
+    const cartIcon = document.getElementById("cart-icon");
+
+    if (cartIcon) {
+      cartIcon.classList.add("cart-bounce");
+
+      setTimeout(() => {
+        cartIcon.classList.remove("cart-bounce");
+      }, 600);
+    }
   }
 
   renderProductDetails() {
